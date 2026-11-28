@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Menghadapi Kebakaran - SiagaKita</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="styles/navbar.css" />
+  <link rel="stylesheet" href="styles/footer.css" />
+
+  
+</head>
+
+<body class="sk-fire-page">
+
+  <!-- NAVBAR -->
+  <header class="sk-navbar" id="skNavbar">
+    <div class="sk-navbar-inner">
+      <a href="index.html" class="sk-logo">
+        <div class="sk-logo-img-wrap">
+          <img src="images/logo.png" alt="Logo SiagaKita" />
+        </div>
+      </a>
+
+      <nav class="sk-nav-desktop" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#panduan" class="active">Panduan</a>
+        <a href="index.html#tentang">Tentang Kami</a>
+      </nav>
+
+      <div class="sk-right">
+        <div class="sk-search">
+          <input type="text" placeholder="Cari panduan..." aria-label="Cari panduan" />
+          <iconify-icon icon="akar-icons:search"></iconify-icon>
+        </div>
+        <button type="button" class="sk-burger" id="skBurgerBtn" aria-label="Buka menu">
+          <iconify-icon icon="ri:menu-3-line" id="skBurgerIcon"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="sk-drawer-overlay" id="skDrawerOverlay">
+    <div class="sk-backdrop" id="skBackdrop"></div>
+
+    <aside class="sk-drawer" aria-label="Menu navigasi">
+      <div class="sk-drawer-header">
+        <span>Menu Navigasi</span>
+        <button type="button" class="sk-drawer-close" id="skDrawerClose" aria-label="Tutup menu">
+          <iconify-icon icon="akar-icons:cross"></iconify-icon>
+        </button>
+      </div>
+
+      <div class="sk-drawer-body">
+        <a href="index.html" class="sk-drawer-link">
+          <iconify-icon icon="tabler:home"></iconify-icon>
+          <span>Beranda</span>
+        </a>
+        <a href="index.html#layanan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:grid-dots"></iconify-icon>
+          <span>Layanan</span>
+        </a>
+        <a href="index.html#panduan" class="sk-drawer-link active">
+          <iconify-icon icon="tabler:book"></iconify-icon>
+          <span>Panduan</span>
+        </a>
+        <a href="index.html#tentang" class="sk-drawer-link">
+          <iconify-icon icon="tabler:info-circle"></iconify-icon>
+          <span>Tentang Kami</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main class="sk-fire-container">
+
+    <!-- Breadcrumb -->
+    <nav class="sk-detail-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a>
+      <iconify-icon icon="akar-icons:chevron-right"></iconify-icon>
+      <a href="index.html#panduan">Panduan</a>
+      <iconify-icon icon="akar-icons:chevron-right"></iconify-icon>
+      <strong>Kebakaran</strong>
+    </nav>
+
+    <!-- Hero -->
+    <section class="sk-fire-hero">
+      <div class="sk-fire-hero-copy">
+        <span class="sk-fire-hero-pill">Panduan Keselamatan</span>
+        <h1>Panduan Menghadapi<br />Kebakaran</h1>
+        <p>Kenali langkah yang tepat sebelum, saat, dan setelah kebakaran. Lindungi diri Anda dan orang-orang di sekitar.</p>
+        <div class="sk-fire-hero-meta">
+          <span>Kesiapsiagaan bencana</span>
+          <span>• &nbsp;8 menit baca</span>
+        </div>
+      </div>
+      <div class="sk-fire-hero-image">
+        <img src="images/Foto kebakaran dan petugas pemadam.png" alt="Petugas pemadam memadamkan api" />
+      </div>
+    </section>
+
+    <!-- Banner darurat -->
+    <section class="sk-fire-emergency">
+      <div class="sk-fire-emergency-copy">
+        <iconify-icon icon="ph:fire-truck-fill"></iconify-icon>
+        <div>
+          <h2>Sedang terjadi kebakaran?</h2>
+          <p>Segera keluar ke tempat aman, lalu hubungi petugas.</p>
+        </div>
+      </div>
+      <a href="tel:112">
+        <iconify-icon icon="bi:telephone"></iconify-icon> Hubungi 112
+      </a>
+    </section>
+
+    <section class="sk-fire-layout">
+
+      <!-- Sidebar -->
+      <aside class="sk-fire-sidebar">
+        <strong>Dalam panduan ini</strong>
+        <nav>
+          <a href="#sebelum">01 &nbsp; Sebelum Kebakaran</a>
+          <a href="#saat">02 &nbsp; Saat Kebakaran</a>
+          <a href="#terjebak">03 &nbsp; Jika Terjebak</a>
+          <a href="#hindari">04 &nbsp; Hal yang Tidak Boleh Dilakukan</a>
+          <a href="#medis">05 &nbsp; Bantuan Medis</a>
+        </nav>
+
+        <div class="sk-fire-help">
+          <h3>Jangan tunggu api membesar.</h3>
+          <p>Keluar lebih dulu. Hubungi petugas dari tempat aman.</p>
+          <strong>112 <small>Darurat</small></strong>
+          <small>119 &nbsp; Bantuan medis</small>
+        </div>
+      </aside>
+
+      <div class="sk-fire-content">
+
+        <!-- 01. SEBELUM KEBAKARAN -->
+        <section class="sk-fire-stage" id="sebelum">
+          <div class="sk-fire-stage-heading">
+            <span class="sk-fire-stage-number">01</span>
+            <div>
+              <h2>Sebelum Kebakaran</h2>
+              <p>Persiapan sederhana hari ini dapat menyelamatkan nyawa.</p>
+            </div>
+          </div>
+
+          <div class="sk-fire-cards">
+            <article class="sk-fire-card">
+              <b>01</b>
+              <h3>Siapkan APAR</h3>
+              <p>Letakkan alat pemadam api ringan di tempat mudah dijangkau. Periksa masa berlaku dan pelajari cara pakainya.</p>
+            </article>
+            <article class="sk-fire-card">
+              <b>02</b>
+              <h3>Kenali lokasi hidran</h3>
+              <p>Pastikan akses hidran tidak terhalang. Pengoperasian dilakukan oleh petugas atau orang yang terlatih.</p>
+            </article>
+            <article class="sk-fire-card">
+              <b>03</b>
+              <h3>Periksa alarm kebakaran</h3>
+              <p>Pasang dan uji alarm asap secara berkala. Pastikan semua penghuni mengenali bunyi peringatannya.</p>
+            </article>
+            <article class="sk-fire-card">
+              <b>04</b>
+              <h3>Rencanakan jalur evakuasi</h3>
+              <p>Kenali minimal dua jalan keluar. Jaga koridor serta pintu dan tangga darurat bebas hambatan.</p>
+            </article>
+            <article class="sk-fire-card">
+              <b>05</b>
+              <h3>Jaga keamanan listrik</h3>
+              <p>Hindari stopkontak bertumpuk. Ganti kabel rusak dan minta tenaga ahli memeriksa instalasi listrik.</p>
+            </article>
+            <article class="sk-fire-card">
+              <b>06</b>
+              <h3>Tentukan titik kumpul</h3>
+              <p>Sepakati lokasi aman di luar bangunan. Latih evakuasi bersama keluarga, termasuk anak dan lansia.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 02. SAAT KEBAKARAN -->
+        <section class="sk-fire-stage" id="saat">
+          <div class="sk-fire-stage-heading">
+            <span class="sk-fire-stage-number">02</span>
+            <div>
+              <h2>Saat Kebakaran</h2>
+              <p>Tetap tenang. Utamakan evakuasi, bukan menyelamatkan barang.</p>
+            </div>
+          </div>
+
+          <div class="sk-fire-warning">
+            <iconify-icon icon="ph:warning-fill"></iconify-icon>
+            Keselamatan jiwa adalah prioritas. Jangan mencoba memadamkan api jika jalur keluar terancam.
+          </div>
+
+          <div class="sk-fire-list">
+            <article>
+              <b>1</b>
+              <div>
+                <h3>Beri peringatan kepada orang sekitar</h3>
+                <p>Aktifkan alarm atau berteriak “Kebakaran!”. Beri tahu penghuni tanpa menunda jalan keluar.</p>
+              </div>
+            </article>
+            <article>
+              <b>2</b>
+              <div>
+                <h3>Hubungi petugas dari tempat aman</h3>
+                <p>Telepon 112 jika tersedia di daerah Anda atau pemadam setempat. Sebutkan alamat, patokan, dan kondisi kebakaran.</p>
+              </div>
+            </article>
+            <article>
+              <b>3</b>
+              <div>
+                <h3>Jauhi api dan asap</h3>
+                <p>Pilih rute bebas asap. Jika ada asap, bergerak rendah mendekati lantai. Jangan masuk ke koridor yang dipenuhi asap.</p>
+              </div>
+            </article>
+            <article>
+              <b>4</b>
+              <div>
+                <h3>Gunakan APAR hanya jika aman</h3>
+                <p>Hanya untuk api kecil, bila Anda terlatih dan jalur keluar tetap terbuka. Segera tinggalkan jika api tidak terkendali.</p>
+              </div>
+            </article>
+            <article>
+              <b>5</b>
+              <div>
+                <h3>Evakuasi melalui tangga darurat</h3>
+                <p>Gunakan tangga, bukan lift. Bergerak tertib dan bantu orang lain jika aman.</p>
+              </div>
+            </article>
+            <article>
+              <b>6</b>
+              <div>
+                <h3>Langsung menuju titik kumpul</h3>
+                <p>Jauhi bangunan dan akses mobil pemadam. Laporkan orang yang belum ditemukan; jangan masuk kembali.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="sk-fire-exit">
+            <img src="images/kebakaran.webp" alt="Ilustrasi evakuasi kebakaran" />
+            <div>
+              <h3>Keluar dengan tertib. Sampai dengan selamat.</h3>
+              <p>Ikuti rambu keluar → gunakan tangga darurat → menuju titik kumpul.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. JIKA TERJEBAK -->
+        <section class="sk-fire-stage" id="terjebak">
+          <div class="sk-fire-stage-heading">
+            <span class="sk-fire-stage-number">03</span>
+            <div>
+              <h2>Jika Terjebak</h2>
+              <p>Jaga ketenangan dan bantu petugas menemukan lokasi Anda.</p>
+            </div>
+          </div>
+
+          <div class="sk-fire-list">
+            <article>
+              <b>1</b>
+              <div>
+                <h3>Tutup celah dari asap</h3>
+                <p>Gunakan kain basah untuk menutup celah pintu. Jauhi asap dan tetap merunduk.</p>
+              </div>
+            </article>
+            <article>
+              <b>2</b>
+              <div>
+                <h3>Sampaikan lokasi dengan jelas</h3>
+                <p>Berikan informasi lantai, ruangan, jumlah orang, dan akses terdekat kepada petugas.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 04. HAL YANG TIDAK BOLEH DILAKUKAN -->
+        <section class="sk-fire-stage" id="hindari">
+          <div class="sk-fire-stage-heading">
+            <span class="sk-fire-stage-number">04</span>
+            <div>
+              <h2>Hal yang Tidak Boleh Dilakukan</h2>
+              <p>Hindari tindakan yang dapat membahayakan diri dan orang lain.</p>
+            </div>
+          </div>
+
+          <div class="sk-fire-danger-cards">
+            <article class="sk-fire-danger-card">
+              <h3>× &nbsp; Jangan gunakan lift</h3>
+              <p>Listrik dapat padam dan lift bisa terjebak. Gunakan tangga darurat.</p>
+            </article>
+            <article class="sk-fire-danger-card">
+              <h3>× &nbsp; Jangan berlari di tangga</h3>
+              <p>Berjalan tertib agar tidak terjatuh atau menghalangi evakuasi.</p>
+            </article>
+            <article class="sk-fire-danger-card">
+              <h3>× &nbsp; Jangan kembali ke gedung</h3>
+              <p>Tunggu izin petugas, meskipun ada barang yang tertinggal.</p>
+            </article>
+            <article class="sk-fire-danger-card">
+              <h3>× &nbsp; Jangan menyalakan listrik</h3>
+              <p>Tunggu pemeriksaan dan pernyataan aman dari petugas berwenang.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 05. BANTUAN MEDIS -->
+        <section class="sk-fire-stage" id="medis">
+          <div class="sk-fire-stage-heading">
+            <span class="sk-fire-stage-number">05</span>
+            <div>
+              <h2>Bantuan Medis</h2>
+              <p>Segera cari bantuan medis jika muncul tanda-tanda berikut.</p>
+            </div>
+          </div>
+
+          <div class="sk-fire-medical">
+            <article>
+              <iconify-icon icon="ph:hospital-fill"></iconify-icon>
+              <div>
+                <strong>Gangguan pernapasan</strong>
+                <p>Sesak, napas berbunyi, batuk berat, atau nyeri dada.</p>
+              </div>
+            </article>
+            <article>
+              <iconify-icon icon="ph:hospital-fill"></iconify-icon>
+              <div>
+                <strong>Paparan asap</strong>
+                <p>Pusing, mual, sakit kepala, suara serak, atau jelaga di sekitar mulut dan hidung.</p>
+              </div>
+            </article>
+            <article>
+              <iconify-icon icon="ph:hospital-fill"></iconify-icon>
+              <div>
+                <strong>Luka bakar serius</strong>
+                <p>Luka luas atau dalam, atau mengenai wajah, tangan, sendi, dan area sensitif.</p>
+              </div>
+            </article>
+            <article>
+              <iconify-icon icon="ph:hospital-fill"></iconify-icon>
+              <div>
+                <strong>Penurunan kesadaran</strong>
+                <p>Kebingungan, sangat mengantuk, pingsan, atau sulit dibangunkan.</p>
+              </div>
+            </article>
+            <article>
+              <iconify-icon icon="ph:hospital-fill"></iconify-icon>
+              <div>
+                <strong>Cedera lainnya</strong>
+                <p>Perdarahan berat, dugaan patah tulang, atau cedera akibat jatuh dan tertimpa benda.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="sk-fire-bottom-alert">
+            <div>
+              <strong>Jangan menunggu gejala memburuk.</strong>
+              <p>Pindah ke udara bersih jika aman dan ikuti arahan petugas medis.</p>
+            </div>
+            <a href="tel:119">
+              <iconify-icon icon="bi:telephone"></iconify-icon> Hubungi 119
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sk-footer">
+    <div class="sk-footer-inner">
+      <div class="sk-footer-grid">
+
+        <div class="sk-footer-brand">
+          <div class="sk-footer-logo-wrap">
+            <img src="images/logo.png" alt="Logo SiagaKita" />
+          </div>
+          <p class="sk-footer-desc">
+            Panduan Keselamatan dan Pertolongan Pertama.<br />
+            Membantu kita lebih tenang, lebih peduli, dan lebih siap saat dibutuhkan.<br />
+            Tahu Kemana saat Keadaan Darurat
+          </p>
+        </div>
+
+        <div>
+          <h4 class="sk-footer-col-title">Jelajahi</h4>
+          <div class="sk-footer-links">
+            <a href="index.html">Beranda</a>
+            <a href="index.html#layanan">Layanan</a>
+            <a href="index.html#panduan">Panduan</a>
+            <a href="index.html#tentang">Tentang Kami</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="sk-footer-col-title">Panduan keselamatan</h4>
+          <div class="sk-footer-links">
+            <a href="pertolongan-pertama.html">Pertolongan Pertama</a>
+            <a href="banjir-gempa.html">Banjir &amp; Gempa</a>
+            <a href="kebakaran-panduan.html">Kebakaran</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="sk-footer-col-title">Kontak Darurat</h4>
+          <div class="sk-footer-contact-box">
+            <div class="sk-footer-contact-icon">
+              <iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon>
+            </div>
+            <div class="sk-footer-contact-number">112</div>
+          </div>
+          <p class="sk-footer-contact-text">
+            Utamakan keselamatan.<br />
+            Ikuti instruksi petugas.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="sk-footer-bottom">
+        <p class="sk-footer-copy">© 2026 SiagaKita. Seluruh hak cipta dilindungi.</p>
+        <div class="sk-footer-bottom-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat Penggunaan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="scripts/navbar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#8b0000">
+  <title>Panduan Keselamatan | SiagaKita</title>
+
+  <!-- Font dan Iconify -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <!-- CSS bersama -->
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/footer.css">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/panduan-menu.css">
+</head>
+<body>
+
+ <header class="sk-navbar" id="skNavbar">
+    <div class="sk-navbar-inner">
+      <!-- LOGO -->
+      <a href="index.html" class="sk-logo">
+        <div class="sk-logo-img-wrap">
+          <img src="images/logo.webp" alt="SiagaKita Logo" />
+        </div>
+      </a>
+
+      <!-- NAVBAR DESKTOP (TENGAH) -->
+      <nav class="sk-nav-desktop">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#panduan">Panduan</a>
+        <a href="index.html#tentang">Tentang Kami</a>
+      </nav>
+
+      <!-- SEARCH BAR & BURGER ICON (KANAN) -->
+      <div class="sk-right">
+        <div class="sk-search">
+          <input type="text" placeholder="Cari..." />
+          <iconify-icon icon="akar-icons:search"></iconify-icon>
+        </div>
+
+        <button type="button" class="sk-burger" id="skBurgerBtn" aria-label="Toggle Menu">
+          <iconify-icon icon="ri:menu-3-line" id="skBurgerIcon"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="sk-drawer-overlay" id="skDrawerOverlay">
+    <div class="sk-backdrop" id="skBackdrop"></div>
+
+    <aside class="sk-drawer">
+      <div class="sk-drawer-header">
+        <span>Menu Navigasi</span>
+        <button type="button" class="sk-drawer-close" id="skDrawerClose">
+          <iconify-icon icon="akar-icons:cross"></iconify-icon>
+        </button>
+      </div>
+
+      <div class="sk-drawer-body">
+        <a href="#beranda" class="sk-drawer-link">
+          <iconify-icon icon="tabler:home"></iconify-icon>
+          <span>Beranda</span>
+        </a>
+        <a href="#layanan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:grid-dots"></iconify-icon>
+          <span>Layanan</span>
+        </a>
+        <a href="#panduan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:book"></iconify-icon>
+          <span>Panduan</span>
+        </a>
+        <a href="#tentang" class="sk-drawer-link">
+          <iconify-icon icon="tabler:info-circle"></iconify-icon>
+          <span>Tentang Kami</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main class="panduan-menu-page">
+    <!-- Hero -->
+    <section id="beranda" class="pm-hero-section">
+      <div class="pm-container">
+        <div class="pm-hero">
+          <div class="pm-hero-content">
+            <div class="pm-hero-eyebrow">
+              <span></span>
+              SAFETY &amp; FIRST AID GUIDE
+            </div>
+            <h1>Panduan Pertolongan<br> Pertama</h1>
+            <p>Kenali langkah pertolongan pertama untuk menghadapi berbagai kondisi darurat dengan tepat dan aman.</p>
+          </div>
+          <div class="pm-hero-image">
+            <img src="images/pertolongan-pertama.webp" alt="Tenaga medis memberikan pertolongan pertama pada pasien" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Panduan -->
+    <section id="panduan" class="pm-guide-section">
+      <div class="pm-container">
+        <div class="pm-section-heading">
+          <div>
+            <h2>Jelajahi Panduan</h2>
+            <p>Pilih kondisi yang ingin Anda pelajari.</p>
+          </div>
+          <label class="pm-search">
+            <iconify-icon icon="akar-icons:search"></iconify-icon>
+            <input type="search" id="guideSearch" placeholder="Cari panduan pertolongan..." aria-label="Cari panduan">
+          </label>
+        </div>
+
+        <div class="pm-guide-grid" id="guideGrid">
+          <article class="pm-guide-card" data-title="luka pendarahan luka dan pendarahan">
+            <a class="pm-card-image" href="luka-pendarahan.html">
+              <img src="images/balut-luka.webp" alt="Penanganan luka dan pendarahan" loading="lazy" decoding="async">
+              <span class="pm-number">01</span>
+            </a>
+            <div class="pm-card-content">
+              <h3>Luka &amp; Pendarahan</h3>
+              <p>Penanganan awal luka dan pendarahan.</p>
+              <a class="pm-card-link" href="luka-pendarahan.html">Baca Panduan <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+            </div>
+          </article>
+
+          <article class="pm-guide-card" data-title="luka bakar">
+            <a class="pm-card-image" href="luka-bakar.html">
+              <img src="images/luka-bakar.webp" alt="Penanganan luka bakar" loading="lazy" decoding="async">
+              <span class="pm-number">02</span>
+            </a>
+            <div class="pm-card-content">
+              <h3>Luka Bakar</h3>
+              <p>Penanganan luka akibat panas.</p>
+              <a class="pm-card-link" href="luka-bakar.html">Baca Panduan <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+            </div>
+          </article>
+
+          <article class="pm-guide-card" data-title="pingsan kehilangan kesadaran">
+            <a class="pm-card-image" href="pingsan.html">
+              <img src="images/pingsan.webp" alt="Pertolongan pada orang yang pingsan" loading="lazy" decoding="async">
+              <span class="pm-number">03</span>
+            </a>
+            <div class="pm-card-content">
+              <h3>Pingsan</h3>
+              <p>Tindakan saat seseorang kehilangan kesadaran.</p>
+              <a class="pm-card-link" href="pingsan.html">Baca Panduan <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+            </div>
+          </article>
+
+          <article class="pm-guide-card" data-title="tersedak saluran napas">
+            <a class="pm-card-image" href="tersedak.html">
+              <img src="images/tersedak.webp" alt="Pertolongan pertama saat tersedak" loading="lazy" decoding="async">
+              <span class="pm-number">04</span>
+            </a>
+            <div class="pm-card-content">
+              <h3>Tersedak</h3>
+              <p>Pertolongan saat saluran napas tersumbat.</p>
+              <a class="pm-card-link" href="tersedak.html">Baca Panduan <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+            </div>
+          </article>
+
+          <article class="pm-guide-card" data-title="kecelakaan cedera tubuh">
+            <a class="pm-card-image" href="cedera.html">
+              <img src="images/cedera.webp" alt="Penanganan awal cedera" loading="lazy" decoding="async">
+              <span class="pm-number">05</span>
+            </a>
+            <div class="pm-card-content">
+              <h3>Cedera</h3>
+              <p>Penanganan awal cedera tubuh.</p>
+              <a class="pm-card-link" href="cedera.html">Baca Panduan <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+            </div>
+          </article>
+
+          <article class="pm-guide-card" data-title="serangan jantung">
+            <a class="pm-card-image" href="serangan-jantung.html">
+              <img src="images/jantung.webp" alt="Pemeriksaan pasien dengan gejala jantung" loading="lazy" decoding="async">
+              <span class="pm-number">06</span>
+            </a>
+            <div class="pm-card-content">
+              <h3>Serangan Jantung</h3>
+              <p>Mengenali gejala dan tindakan darurat.</p>
+              <a class="pm-card-link" href="serangan-jantung.html">Baca Panduan <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+            </div>
+          </article>
+        </div>
+
+        <p class="pm-no-results" id="noResults" role="status" aria-live="polite" hidden>Panduan tidak ditemukan.</p>
+      </div>
+    </section>
+  </main>
+
+ <!-- FOOTER -->
+  <footer id="tentang" class="sk-footer">
+      <div class="sk-footer-inner">
+        <div class="sk-footer-grid">
+          <!-- Column 1: Brand & Desc -->
+          <div class="sk-footer-brand">
+            <div class="sk-footer-logo-wrap">
+              <img src="images/logo.webp" alt="SiagaKita Logo" />
+            </div>
+            <p class="sk-footer-desc">
+              Panduan Keselamatan dan Pertolongan Pertama.<br />
+              Membantu kita lebih tenang, lebih peduli, dan lebih siap saat
+              dibutuhkan.<br />
+              Tahu Kemana saat Keadaan Darurat
+            </p>
+          </div>
+
+          <!-- Column 2: Jelajahi -->
+          <div>
+            <h4 class="sk-footer-col-title">Jelajahi</h4>
+            <div class="sk-footer-links">
+              <a href="index.html">Beranda</a>
+              <a href="layanan.html">Layanan</a>
+              <a href="panduan.html">Panduan</a>
+              <a href="tentang-kami.html">Tentang Kami</a>
+            </div>
+          </div>
+
+          <!-- Column 3: Panduan Keselamatan -->
+          <div>
+            <h4 class="sk-footer-col-title">Panduan keselamatan</h4>
+            <div class="sk-footer-links">
+              <a href="pertolongan-pertama.html">Pertolongan Pertama</a>
+              <a href="luka-bakar.html">Luka Bakar</a>
+              <a href="tersedak.html">Tersedak</a>
+              <a href="luka-perdarahan.html">Luka &amp; Perdarahan</a>
+            </div>
+          </div>
+
+          <!-- footer-->
+          <div>
+            <h4 class="sk-footer-col-title">Kontak Darurat</h4>
+            <div class="sk-footer-contact-box">
+              <div class="sk-footer-contact-icon">
+                <iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon>
+              </div>
+              <div>
+                <div class="sk-footer-contact-number">112</div>
+              </div>
+            </div>
+            <p class="sk-footer-contact-text">
+              Utamakan keselamatan.<br />
+              Ikuti instruksi petugas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright & Legal -->
+        <div class="sk-footer-bottom">
+          <p class="sk-footer-copy">
+            © 2026 SiagaKita. Seluruh hak cipta dilindungi.
+          </p>
+          <div class="sk-footer-bottom-links">
+            <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+            <a href="syarat-penggunaan.html">Syarat Penggunaan</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  <!-- Memuat navbar terlebih dahulu, lalu menjalankan navbar.js -->
+  <script src="navbar.js"></script>
+</body>
+</html>

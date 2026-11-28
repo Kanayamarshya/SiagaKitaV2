@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiagaKita | Panduan Pertolongan Pingsan</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles/panduan.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/footer.css">
+  <link rel="stylesheet" href="styles/style.css">
+
+  <!-- JS navbar -->
+  <script src="navbar.js" defer></script>
+</head>
+
+<body class="panduan-page">
+
+  <!-- ============ Navbar ============ -->
+  <header class="sk-navbar" id="skNavbar">
+    <div class="sk-navbar-inner">
+
+      <a href="index.html" class="sk-logo">
+        <div class="sk-logo-img-wrap">
+          <img src="images/logo.webp" alt="SiagaKita Logo">
+        </div>
+      </a>
+
+      <nav class="sk-nav-desktop">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#panduan">Panduan</a>
+        <a href="index.html#tentang">Tentang Kami</a>
+      </nav>
+
+      <div class="sk-right">
+        <div class="sk-search">
+          <input type="text" placeholder="Cari...">
+          <iconify-icon icon="akar-icons:search"></iconify-icon>
+        </div>
+
+        <button type="button" class="sk-burger" id="skBurgerBtn"
+                aria-label="Toggle Menu" aria-expanded="false">
+          <iconify-icon icon="ri:menu-3-line" id="skBurgerIcon"></iconify-icon>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============ Mobile Drawer ============ -->
+  <div class="sk-drawer-overlay" id="skDrawerOverlay">
+    <div class="sk-backdrop" id="skBackdrop"></div>
+
+    <aside class="sk-drawer">
+      <div class="sk-drawer-header">
+        <span>Menu Navigasi</span>
+        <button type="button" class="sk-drawer-close" id="skDrawerClose">
+          <iconify-icon icon="akar-icons:cross"></iconify-icon>
+        </button>
+      </div>
+
+      <div class="sk-drawer-body">
+        <a href="index.html" class="sk-drawer-link">
+          <iconify-icon icon="tabler:home"></iconify-icon>
+          <span>Beranda</span>
+        </a>
+
+        <a href="index.html#layanan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:grid-dots"></iconify-icon>
+          <span>Layanan</span>
+        </a>
+
+        <a href="index.html#panduan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:book"></iconify-icon>
+          <span>Panduan</span>
+        </a>
+
+        <a href="index.html#tentang" class="sk-drawer-link">
+          <iconify-icon icon="tabler:info-circle"></iconify-icon>
+          <span>Tentang Kami</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="pb-hero-section" id="beranda">
+      <div class="pb-container">
+
+        <div class="pb-breadcrumb">
+          <a href="index.html">Beranda</a>
+          <iconify-icon icon="mdi:chevron-right"></iconify-icon>
+           <a href="panduan-menu.html#panduan">Panduan Pertolongan Pertama</a>
+          <iconify-icon icon="mdi:chevron-right"></iconify-icon>
+          <span>Pingsan</span>
+        </div>
+
+        <div class="pb-hero">
+          <div class="pb-hero-content">
+            <span class="pb-hero-label">
+              <iconify-icon icon="mdi:shield-check-outline"></iconify-icon>
+              PANDUAN KESELAMATAN
+            </span>
+
+            <h1>Panduan<br>Pertolongan Pingsan</h1>
+
+            <p>
+              Saat darurat terjadi, tetap tenang. Kenali langkah awal
+              yang aman untuk membantu diri sendiri dan
+              orang di sekitar Anda.
+            </p>
+
+            <a href="#langkah" class="pb-hero-button">
+              Pelajari langkah pertolongan
+              <iconify-icon icon="mdi:arrow-down"></iconify-icon>
+            </a>
+          </div>
+
+          <div class="pb-hero-image">
+            <img src="images/pingsan.webp" alt="Tenaga medis memeriksa seorang wanita yang pingsan dan berbaring">
+
+            <div class="pb-image-caption">
+              <iconify-icon icon="mdi:heart-outline"></iconify-icon>
+              Kenali caranya. Bantu dengan aman.
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert -->
+        <div class="pb-alert">
+          <div class="pb-alert-icon">
+            <iconify-icon icon="mdi:ambulance"></iconify-icon>
+          </div>
+
+          <div class="pb-alert-content">
+            <strong>Sedang menghadapi kondisi darurat?</strong>
+            <p>
+              Segera hubungi 119 untuk bantuan medis.
+              Sampaikan lokasi dan ikuti instruksi petugas.
+            </p>
+          </div>
+
+          <a href="tel:119" class="pb-alert-button">
+            <iconify-icon icon="mdi:phone"></iconify-icon>
+            Hubungi 119
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 01 Sebelum Menolong ============ -->
+    <section class="pb-intro-section">
+      <div class="pb-container">
+
+        <div class="pb-section-heading pb-intro-heading">
+          <div>
+            <span class="pb-eyebrow">01 / SEBELUM MENOLONG</span>
+            <h2>Bantuan yang tepat dimulai dari rasa aman.</h2>
+          </div>
+
+          <p>
+            Keselamatan Anda adalah prioritas. Luangkan waktu
+            untuk menilai keadaan sebelum bertindak.
+          </p>
+        </div>
+
+        <div class="pb-intro-grid">
+
+          <!-- Yang harus dilakukan -->
+          <div class="pb-info-card">
+            <div class="pb-card-title">
+              <div class="pb-small-icon pb-neutral-icon">
+                <iconify-icon icon="mdi:medical-bag"></iconify-icon>
+              </div>
+              <h3>Apa yang Harus Dilakukan</h3>
+            </div>
+
+            <div class="pb-info-item">
+              <iconify-icon icon="mdi:check-circle"></iconify-icon>
+              <div>
+                <strong>Pastikan korban aman dan nyaman</strong>
+                <p>
+                  Pindahkan ke tempat yang aman, lalu minta orang
+                  sekitar membantu menghubungi ambulans atau rumah sakit.
+                </p>
+              </div>
+            </div>
+
+            <div class="pb-info-item">
+              <iconify-icon icon="mdi:check-circle"></iconify-icon>
+              <div>
+                <strong>Periksa kondisi korban</strong>
+                <p>Perhatikan respons, napas, dan denyut nadinya.</p>
+              </div>
+            </div>
+
+            <div class="pb-info-item">
+              <iconify-icon icon="mdi:check-circle"></iconify-icon>
+              <div>
+                <strong>Bantu tubuh korban pulih</strong>
+                <p>
+                  Baringkan dengan kaki lebih tinggi dan longgarkan
+                  pakaiannya agar napas lebih nyaman.
+                </p>
+              </div>
+            </div>
+
+            <div class="pb-info-item">
+              <iconify-icon icon="mdi:check-circle"></iconify-icon>
+              <div>
+                <strong>Dampingi sampai korban sadar</strong>
+                <p>
+                  Beri minuman manis hanya setelah sadar penuh, dan
+                  lakukan CPR jika korban tidak bernapas atau nadi
+                  tidak terdeteksi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Yang tidak boleh dilakukan -->
+          <div class="pb-info-card">
+            <div class="pb-card-title">
+              <div class="pb-small-icon pb-danger-icon">
+                <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              </div>
+              <h3 class="pb-danger-title">Apa yang Tidak Boleh Dilakukan</h3>
+            </div>
+
+            <div class="pb-info-item pb-danger-item">
+              <iconify-icon icon="mdi:close-circle"></iconify-icon>
+              <div>
+                <strong>Jangan Biarkan Korban Duduk atau Terkulai Tegak</strong>
+                <p>Posisi tegak membuat aliran darah sulit kembali ke otak.</p>
+              </div>
+            </div>
+
+            <div class="pb-info-item pb-danger-item">
+              <iconify-icon icon="mdi:close-circle"></iconify-icon>
+              <div>
+                <strong>Jangan Memberi Makan atau Minum</strong>
+                <p>
+                  Memberi makan atau minum saat korban belum sadar
+                  penuh bisa membuatnya tersedak.
+                </p>
+              </div>
+            </div>
+
+            <div class="pb-info-item pb-danger-item">
+              <iconify-icon icon="mdi:close-circle"></iconify-icon>
+              <div>
+                <strong>Jangan Memercikkan Air Dingin ke Wajah Korban</strong>
+              </div>
+            </div>
+
+            <div class="pb-info-item pb-danger-item">
+              <iconify-icon icon="mdi:close-circle"></iconify-icon>
+              <div>
+                <strong>Jangan Biarkan Korban Langsung Berdiri</strong>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 Langkah Pertolongan ============ -->
+    <section class="pb-guide-section" id="langkah">
+      <div class="pb-container">
+
+        <div class="pb-section-heading">
+          <span class="pb-eyebrow">02 / PANDUAN TINDAKAN</span>
+          <h2>Langkah-Langkah Pertolongan</h2>
+          <p>
+            Gunakan urutan ini sebagai pegangan awal.
+            Sesuaikan tindakan dengan kondisi korban dan arahan petugas medis.
+          </p>
+        </div>
+
+        <div class="pb-steps-grid">
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:shield-check-outline"></iconify-icon>
+              </div>
+              <span>01</span>
+            </div>
+            <h3>Pindahkan ke Tempat Aman</h3>
+            <p>Pindahkan orang yang pingsan ke lokasi yang aman dan nyaman.</p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Jangan menjadi korban berikutnya. Jika korban pingsan saat duduk,
+              baringkan di lantai atau permukaan datar.
+            </div>
+          </article>
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:phone-outline"></iconify-icon>
+              </div>
+              <span>02</span>
+            </div>
+            <h3>Minta Bantuan</h3>
+            <p>Minta orang lain menghubungi ambulans atau rumah sakit terdekat.</p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Jangan tinggalkan korban sendirian.
+            </div>
+          </article>
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:phone-outline"></iconify-icon>
+              </div>
+              <span>03</span>
+            </div>
+            <h3>Periksa Respons</h3>
+            <p>
+              Panggil korban dan lihat apakah ia dapat merespons
+              atau menjawab panggilan.
+            </p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Jika tidak ada respons, lanjut periksa napas dan nadi.
+            </div>
+          </article>
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:heart-pulse"></iconify-icon>
+              </div>
+              <span>04</span>
+            </div>
+            <h3>Periksa Napas dan Nadi</h3>
+            <p>
+              Perhatikan apakah korban masih bernapas dan terdapat
+              denyut nadi di lehernya.
+            </p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Jika tidak bernapas atau nadi tidak terdeteksi, segera lakukan CPR.
+            </div>
+          </article>
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:shield-check-outline"></iconify-icon>
+              </div>
+              <span>05</span>
+            </div>
+            <h3>Baringkan, Tinggikan Kaki, dan Longgarkan Pakaian</h3>
+            <p>
+              Posisikan terlentang dan naikkan kaki sekitar 30 cm dari
+              dada untuk mengembalikan aliran darah ke otak. Longgarkan
+              pakaian agar korban lebih mudah dan nyaman bernapas.
+            </p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Jangan biarkan korban duduk atau terkulai tegak.
+            </div>
+          </article>
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:heart-pulse"></iconify-icon>
+              </div>
+              <span>06</span>
+            </div>
+            <h3>Beri Minuman Manis</h3>
+            <p>
+              Setelah sadar, berikan minuman manis seperti teh manis
+              untuk meningkatkan gula darah dan mengembalikan energi.
+            </p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Hanya jika korban sadar penuh dan mampu menelan dengan aman.
+            </div>
+          </article>
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:phone-outline"></iconify-icon>
+              </div>
+              <span>07</span>
+            </div>
+            <h3>Tangani Muntah</h3>
+            <p>
+              Jika korban muntah, miringkan kepalanya agar tidak tersedak
+              dan muntahan tidak mengenai tubuhnya.
+            </p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Jangan biarkan korban berbaring telentang saat muntah.
+            </div>
+          </article>
+
+          <article class="pb-step-card">
+            <div class="pb-step-top">
+              <div class="pb-step-icon">
+                <iconify-icon icon="mdi:heart-outline"></iconify-icon>
+              </div>
+              <span>08</span>
+            </div>
+            <h3>Lakukan CPR Bila Perlu</h3>
+            <p>
+              Jika korban tidak sadar hingga beberapa menit, tidak
+              bernapas, atau nadi tidak terdeteksi, berikan napas buatan
+              dan CPR sambil menunggu ambulans.
+            </p>
+            <div class="pb-step-note">
+              <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+              Jangan abaikan pingsan yang berulang tanpa pemeriksaan medis.
+            </div>
+          </article>
+
+        </div>
+
+        <div class="pb-reminder">
+          <iconify-icon icon="mdi:account-group-outline"></iconify-icon>
+          <p>
+            <strong>Tetap dampingi korban.</strong>
+            Jaga kenyamanan, pantau respons dan napas,
+            lalu sampaikan perubahan kondisi kepada petugas.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 03 Tanda Bahaya ============ -->
+    <section class="pb-danger-section">
+      <div class="pb-container">
+        <div class="pb-danger-layout">
+
+          <div class="pb-danger-content">
+            <span class="pb-eyebrow">03 / KENALI TANDA BAHAYA</span>
+
+            <h2>Kapan Harus Mencari<br>Bantuan Medis?</h2>
+
+            <p>
+              Jangan menunggu kondisi semakin parah.
+              Segera cari bantuan jika Anda menemukan tanda berikut.
+            </p>
+
+            <div class="pb-danger-list">
+
+              <div class="pb-danger-list-item">
+                <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+                <div>
+                  <strong>Tidak bernapas</strong>
+                  <p>Napas berhenti atau nadi tidak terdeteksi.</p>
+                </div>
+              </div>
+
+              <div class="pb-danger-list-item">
+                <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+                <div>
+                  <strong>Tidak sadar lebih dari 1-2 menit</strong>
+                  <p>Pingsan yang berlangsung lama.</p>
+                </div>
+              </div>
+
+              <div class="pb-danger-list-item">
+                <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+                <div>
+                  <strong>Mengalami kejang</strong>
+                  <p>Kejang saat atau setelah pingsan.</p>
+                </div>
+              </div>
+
+              <div class="pb-danger-list-item">
+                <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+                <div>
+                  <strong>Nyeri dada atau jantung berdebar</strong>
+                  <p>Dirasakan sebelum pingsan, bisa berkaitan dengan gangguan jantung.</p>
+                </div>
+              </div>
+
+              <div class="pb-danger-list-item">
+                <iconify-icon icon="mdi:alert-circle-outline"></iconify-icon>
+                <div>
+                  <strong>Perdarahan atau cedera</strong>
+                  <p>Termasuk cedera kepala akibat terjatuh saat pingsan.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="pb-emergency-card">
+
+            <div class="pb-emergency-heading">
+              <div class="pb-emergency-icon">
+                <iconify-icon icon="mdi:hospital-box"></iconify-icon>
+              </div>
+              <span>BANTUAN MEDIS DARURAT</span>
+            </div>
+
+            <div class="pb-emergency-number">118</div>
+
+            <p>
+              Satu panggilan untuk meminta bantuan medis
+              saat darurat.
+            </p>
+
+            <div class="pb-emergency-divider"></div>
+
+            <span class="pb-emergency-subtitle">Saat menelepon, siapkan:</span>
+
+            <ul>
+              <li>
+                <iconify-icon icon="mdi:check"></iconify-icon>
+                Lokasi lengkap dan patokan terdekat
+              </li>
+              <li>
+                <iconify-icon icon="mdi:check"></iconify-icon>
+                Jumlah korban dan kondisi yang terlihat
+              </li>
+              <li>
+                <iconify-icon icon="mdi:check"></iconify-icon>
+                Nomor telepon yang dapat dihubungi
+              </li>
+            </ul>
+
+            <p class="pb-emergency-note">
+              Jangan tutup telepon sebelum petugas mengizinkan.
+              Jika tidak tersambung, minta orang lain menghubungi
+              layanan darurat setempat.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 Pencegahan ============ -->
+    <section class="pb-prevention-section" id="layanan">
+      <div class="pb-container">
+
+        <div class="pb-section-heading">
+          <span class="pb-eyebrow">04 / SIAP SEBELUM DARURAT</span>
+          <h2>Persiapan atau Pencegahan</h2>
+          <p>
+            Kebiasaan kecil hari ini membuat Anda lebih siap
+            memberikan bantuan esok hari.
+          </p>
+        </div>
+
+        <div class="pb-prevention-grid">
+
+          <article class="pb-prevention-card">
+            <div class="pb-prevention-icon">
+              <iconify-icon icon="mdi:medical-bag"></iconify-icon>
+            </div>
+            <h3>Siapkan kotak P3K</h3>
+            <p>
+              Simpan di tempat yang mudah dijangkau
+              dan periksa isinya secara berkala.
+            </p>
+            <ul>
+              <li>Kasa steril, perban, dan plester</li>
+              <li>Sarung tangan sekali pakai</li>
+              <li>Gunting dan daftar nomor darurat</li>
+            </ul>
+          </article>
+
+          <article class="pb-prevention-card">
+            <div class="pb-prevention-icon">
+              <iconify-icon icon="mdi:home-heart"></iconify-icon>
+            </div>
+            <h3>Kenali risiko di sekitar</h3>
+            <p>
+              Bangun lingkungan yang lebih aman,
+              mulai dari rumah dan tempat kerja.
+            </p>
+            <ul>
+              <li>Jaga lantai dan jalur keluar tetap aman</li>
+              <li>Simpan bahan berbahaya dengan baik</li>
+              <li>Ketahui lokasi fasilitas kesehatan</li>
+            </ul>
+          </article>
+
+          <article class="pb-prevention-card">
+            <div class="pb-prevention-icon">
+              <iconify-icon icon="mdi:account-group"></iconify-icon>
+            </div>
+            <h3>Latih kesiapan bersama</h3>
+            <p>
+              Keterampilan yang dilatih membantu
+              Anda lebih tenang saat diperlukan.
+            </p>
+            <ul>
+              <li>Ikuti pelatihan P3K dan RJP</li>
+              <li>Simpan kontak darurat keluarga</li>
+              <li>Sepakati peran saat keadaan darurat</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="sk-footer">
+    <div class="sk-footer-inner">
+
+      <div class="sk-footer-grid">
+
+        <!-- Brand -->
+        <div class="sk-footer-brand">
+          <div class="sk-footer-logo-wrap">
+            <img src="images/logo.webp" alt="Logo SiagaKita">
+          </div>
+
+          <p class="sk-footer-desc">
+            Panduan Keselamatan dan Pertolongan Pertama.
+            <br>
+            Membantu kita lebih tenang, lebih peduli,
+            dan lebih siap saat dibutuhkan.
+            <br>
+            Tahu Kemana saat Keadaan Darurat
+          </p>
+        </div>
+
+        <!-- Jelajahi -->
+        <div>
+          <h4 class="sk-footer-col-title">Jelajahi</h4>
+          <div class="sk-footer-links">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="panduan.html">Panduan</a>
+            <a href="tentang-kami.html">Tentang Kami</a>
+          </div>
+        </div>
+
+        <!-- Panduan Keselamatan -->
+        <div>
+          <h4 class="sk-footer-col-title">Panduan keselamatan</h4>
+          <div class="sk-footer-links">
+            <a href="pertolongan-pertama.html">Pertolongan Pertama</a>
+            <a href="luka-bakar.html">Luka Bakar</a>
+            <a href="tersedak.html">Tersedak</a>
+            <a href="luka-perdarahan.html">Luka &amp; Perdarahan</a>
+          </div>
+        </div>
+
+        <!-- Kontak Darurat -->
+        <div>
+          <h4 class="sk-footer-col-title">Kontak Darurat</h4>
+
+          <div class="sk-footer-contact-box">
+            <div class="sk-footer-contact-icon">
+              <iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon>
+            </div>
+            <div class="sk-footer-contact-number">112</div>
+          </div>
+
+          <p class="sk-footer-contact-text">
+            Utamakan keselamatan.
+            <br>
+            Ikuti instruksi petugas.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="sk-footer-bottom">
+        <p class="sk-footer-copy">
+          © 2026 SiagaKita. Seluruh hak cipta dilindungi.
+        </p>
+
+        <div class="sk-footer-bottom-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat Penggunaan</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

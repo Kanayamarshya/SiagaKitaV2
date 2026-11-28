@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Gempa Bumi - SiagaKita</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="styles/navbar.css" />
+  <link rel="stylesheet" href="styles/footer.css" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="sk-disaster-page">
+
+      <!-- NAVBAR -->
+  <header class="sk-navbar" id="skNavbar">
+    <div class="sk-navbar-inner">
+      <!-- LOGO -->
+      <a href="index.html" class="sk-logo">
+        <div class="sk-logo-img-wrap">
+          <img src="images/logo.webp" alt="SiagaKita Logo" />
+        </div>
+      </a>
+
+      <!-- NAVBAR DESKTOP (TENGAH) -->
+      <nav class="sk-nav-desktop">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#panduan">Panduan</a>
+        <a href="index.html#tentang">Tentang Kami</a>
+      </nav>
+
+      <!-- SEARCH BAR & BURGER ICON (KANAN) -->
+      <div class="sk-right">
+        <div class="sk-search">
+          <input type="text" placeholder="Cari..." />
+          <iconify-icon icon="akar-icons:search"></iconify-icon>
+        </div>
+
+        <button type="button" class="sk-burger" id="skBurgerBtn" aria-label="Toggle Menu">
+          <iconify-icon icon="ri:menu-3-line" id="skBurgerIcon"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="sk-drawer-overlay" id="skDrawerOverlay">
+    <div class="sk-backdrop" id="skBackdrop"></div>
+
+    <aside class="sk-drawer">
+      <div class="sk-drawer-header">
+        <span>Menu Navigasi</span>
+        <button type="button" class="sk-drawer-close" id="skDrawerClose">
+          <iconify-icon icon="akar-icons:cross"></iconify-icon>
+        </button>
+      </div>
+
+      <div class="sk-drawer-body">
+        <a href="index.html#beranda" class="sk-drawer-link">
+          <iconify-icon icon="tabler:home"></iconify-icon>
+          <span>Beranda</span>
+        </a>
+        <a href="index.html#layanan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:grid-dots"></iconify-icon>
+          <span>Layanan</span>
+        </a>
+        <a href="index.html#panduan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:book"></iconify-icon>
+          <span>Panduan</span>
+        </a>
+        <a href="index.html#tentang" class="sk-drawer-link">
+          <iconify-icon icon="tabler:info-circle"></iconify-icon>
+          <span>Tentang Kami</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main class="sk-disaster-main">
+    <div class="sk-disaster-container">
+
+      <nav class="sk-detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Beranda</a>
+        <iconify-icon icon="akar-icons:chevron-right"></iconify-icon>
+        <a href="banjir.html">Banjir</a>
+        <iconify-icon icon="akar-icons:chevron-right"></iconify-icon>
+        <strong>Gempa Bumi</strong>
+      </nav>
+
+      <!-- HERO -->
+      <section class="sk-disaster-hero">
+        <div class="sk-disaster-hero-copy">
+          <span class="sk-disaster-pill">Kesiapsiagaan Bencana</span>
+          <h1>Panduan Keselamatan<br />Saat Gempa Bumi</h1>
+          <p>Kenali risikonya, lindungi diri dan keluarga. Pelajari langkah aman sebelum, saat, dan setelah gempa bumi.</p>
+          <div class="sk-disaster-hero-meta">
+            <a href="#sebelum">Pelajari panduan <iconify-icon icon="akar-icons:arrow-down"></iconify-icon></a>
+            <span>8 menit baca&nbsp; · &nbsp;3 tahap keselamatan</span>
+          </div>
+          <small>Persiapan hari ini, perlindungan untuk esok.</small>
+        </div>
+        <div class="sk-disaster-hero-image"><img src="images/gempa.webp" alt="Rumah rusak dan petugas di jalan setelah gempa bumi" /></div>
+      </section>
+
+      <!-- BODY -->
+      <section class="sk-disaster-body">
+        <aside class="sk-disaster-sidebar">
+          <p>Dalam panduan ini</p>
+          <a href="#sebelum" class="active"><b>01</b> Sebelum Gempa</a>
+          <a href="#saat"><b>02</b> Saat Gempa</a>
+          <a href="#setelah"><b>03</b> Setelah Gempa</a>
+          <hr class="sk-disaster-divider" />
+
+          <div class="sk-disaster-help">
+            <strong>Butuh bantuan segera?</strong>
+            <p>Jika tersedia di wilayah Anda, hubungi layanan darurat:</p>
+            <a href="tel:112"><iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon> 112</a>
+          </div>
+
+          <div class="sk-disaster-bag">
+            <img src="images/meja.webp" alt="Orang berlindung di bawah meja kokoh" />
+            <strong>Drop. Cover. Hold On.</strong>
+            <p>Merunduk, berlindung di bawah meja kokoh, dan berpegangan sampai guncangan berhenti.</p>
+          </div>
+
+          <small>Utamakan keselamatan jiwa.<br />Ikuti arahan petugas dan pantau informasi resmi BMKG / BNPB.</small>
+        </aside>
+
+        <div class="sk-disaster-sections">
+          <h2 class="sk-disaster-main-title">Langkah aman di setiap tahap</h2>
+
+          <!-- SEBELUM -->
+          <section class="sk-disaster-stage" id="sebelum">
+            <div class="sk-disaster-stage-heading">
+              <span>01</span>
+              <div><h2>Sebelum Gempa</h2><p>Kenali ruang dan siapkan keluarga sebelum guncangan terjadi.</p></div>
+            </div>
+            <div class="sk-disaster-card-grid">
+              <article><b>1</b><div><h3>Kenali tempat berlindung</h3><p>Tentukan meja kokoh atau area aman, jauh dari kaca dan benda yang dapat jatuh.</p></div></article>
+              <article><b>2</b><div><h3>Amankan perabot rumah</h3><p>Kaitkan lemari dan rak ke dinding. Letakkan benda berat di bagian paling bawah.</p></div></article>
+              <article><b>3</b><div><h3>Siapkan perlengkapan darurat</h3><p>Sediakan air, makanan, obat, senter, peluit, serta salinan dokumen penting.</p></div></article>
+              <article><b>4</b><div><h3>Kenali jalur evakuasi</h3><p>Pelajari tangga darurat dan titik kumpul. Latih evakuasi bersama keluarga.</p></div></article>
+            </div>
+            <div class="sk-disaster-note"><iconify-icon icon="ph:megaphone-fill"></iconify-icon> Gempa tidak dapat diprediksi secara tepat. Persiapkan diri dan jangan menyebarkan informasi yang belum terverifikasi.</div>
+          </section>
+
+          <!-- SAAT -->
+          <section class="sk-disaster-stage" id="saat">
+            <div class="sk-disaster-stage-heading">
+              <span>02</span>
+              <div><h2>Saat Gempa</h2><p>Lindungi diri di tempat terdekat yang aman, jangan panik.</p></div>
+            </div>
+            <div class="sk-disaster-card-grid">
+              <article><b>1</b><div><h3>Drop, Cover, and Hold On</h3><p>Merunduk, berlindung di bawah meja kokoh, dan berpegangan hingga guncangan reda.</p></div></article>
+              <article><b>2</b><div><h3>Lindungi kepala dan leher</h3><p>Gunakan lengan untuk melindungi kepala dan leher, terutama bila tak ada meja.</p></div></article>
+              <article><b>3</b><div><h3>Jauhi kaca dan benda jatuh</h3><p>Menjauh dari jendela, lemari, dan lampu gantung. Jangan gunakan lift.</p></div></article>
+              <article><b>4</b><div><h3>Di luar atau dalam kendaraan</h3><p>Di luar, cari area terbuka. Saat berkendara, menepi aman, jauh dari jembatan.</p></div></article>
+            </div>
+            <div class="sk-disaster-note"><iconify-icon icon="ph:warning-fill"></iconify-icon> Jangan berlari keluar saat guncangan berlangsung. Jika berkendara, berhenti di tempat aman dan tetap di dalam kendaraan.</div>
+          </section>
+
+          <!-- SETELAH -->
+          <section class="sk-disaster-stage" id="setelah">
+            <div class="sk-disaster-stage-heading">
+              <span>03</span>
+              <div><h2>Setelah Gempa</h2><p>Evakuasi dengan tertib dan tetap waspada terhadap risiko lanjutan.</p></div>
+            </div>
+            <div class="sk-disaster-card-grid">
+              <article><b>1</b><div><h3>Waspadai gempa susulan</h3><p>Tetap tenang dan ulangi perlindungan diri bila guncangan kembali terjadi.</p></div></article>
+              <article><b>2</b><div><h3>Periksa bangunan, gas, listrik</h3><p>Jauhi bangunan rusak. Jika tercium gas, keluar dan hindari api atau sakelar listrik.</p></div></article>
+              <article><b>3</b><div><h3>Berikan pertolongan pertama</h3><p>Bantu korban jika aman. Hubungi petugas untuk cedera berat atau korban terjebak.</p></div></article>
+              <article><b>4</b><div><h3>Waspadai tsunami di pesisir</h3><p>Setelah gempa kuat atau lama, segera menuju tempat tinggi tanpa menunggu sirene.</p></div></article>
+            </div>
+            <div class="sk-disaster-note"><iconify-icon icon="ph:warning-fill"></iconify-icon> Jangan kembali ke bangunan rusak sebelum dinyatakan aman. Di pesisir, ikuti jalur evakuasi tsunami dan arahan petugas.</div>
+          </section>
+        </div>
+      </section>
+
+      <!-- RELATED -->
+      <section class="sk-disaster-related">
+        <div class="sk-related-heading">
+          <div><h2>Terus belajar, tetap siaga.</h2><p>Lengkapi pengetahuan untuk melindungi orang-orang terdekat.</p></div>
+          <a href="index.html#panduan">Lihat semua panduan <iconify-icon icon="akar-icons:arrow-right"></iconify-icon></a>
+        </div>
+        <div class="sk-related-grid">
+          <a href="banjir.html" class="sk-disaster-related-card">
+            <img src="images/Banjir.webp" alt="Warga dievakuasi dengan perahu karet saat banjir" />
+            <div>
+              <small>Kesiapsiagaan</small>
+              <h3>Panduan Keselamatan<br />Saat Banjir</h3>
+              <p>Kenali persiapan dan langkah aman menghadapi banjir.</p>
+              <strong>Baca panduan <iconify-icon icon="akar-icons:arrow-right"></iconify-icon></strong>
+            </div>
+          </a>
+          <a href="pertolongan-pertama.html" class="sk-disaster-related-card">
+            <img src="images/tas.webp" alt="Tas siaga untuk keluarga" />
+            <div>
+              <small>Persiapan darurat</small>
+              <h3>Siapkan Tas Siaga<br />untuk Keluarga</h3>
+              <p>Bekal penting yang perlu disiapkan sebelum keadaan darurat.</p>
+              <strong>Baca panduan <iconify-icon icon="akar-icons:arrow-right"></iconify-icon></strong>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sk-footer">
+    <div class="sk-footer-inner">
+      <div class="sk-footer-grid">
+        <div class="sk-footer-brand">
+          <div class="sk-footer-logo-wrap"><img src="images/logo.webp" alt="Logo SiagaKita" /></div>
+          <p class="sk-footer-desc">Panduan Keselamatan dan Pertolongan Pertama.<br />Membantu kita lebih tenang, lebih peduli, dan lebih siap saat dibutuhkan.<br />Tahu Kemana saat Keadaan Darurat</p>
+        </div>
+        <div>
+          <h4 class="sk-footer-col-title">Jelajahi</h4>
+          <div class="sk-footer-links">
+            <a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="panduan.html">Panduan</a><a href="tentang-kami.html">Tentang Kami</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="sk-footer-col-title">Panduan keselamatan</h4>
+          <div class="sk-footer-links">
+            <a href="pertolongan-pertama.html">Pertolongan Pertama</a><a href="luka-bakar.html">Luka Bakar</a><a href="tersedak.html">Tersedak</a><a href="luka-perdarahan.html">Luka &amp; Perdarahan</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="sk-footer-col-title">Kontak Darurat</h4>
+          <div class="sk-footer-contact-box"><div class="sk-footer-contact-icon"><iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon></div><div class="sk-footer-contact-number">112</div></div>
+          <p class="sk-footer-contact-text">Utamakan keselamatan.<br />Ikuti instruksi petugas.</p>
+        </div>
+      </div>
+      <div class="sk-footer-bottom">
+        <p class="sk-footer-copy">© 2026 SiagaKita. Seluruh hak cipta dilindungi.</p>
+        <div class="sk-footer-bottom-links"><a href="#">Kebijakan Privasi</a><a href="#">Syarat Penggunaan</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="scripts/navbar.js"></script>
+</body>
+</html>

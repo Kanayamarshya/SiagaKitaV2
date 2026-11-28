@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiagaKita - Layanan Informasi Darurat</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="styles/navbar.css" />
+  <link rel="stylesheet" href="styles/footer.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sk-navbar" id="skNavbar">
+    <div class="sk-navbar-inner">
+      <!-- Logo -->
+      <a href="#beranda" class="sk-logo">
+        <div class="sk-logo-img-wrap">
+          <img src="images/logo.webp" alt="SiagaKita Logo" />
+        </div>
+      </a>
+
+      <!-- Navigasi desktop (tengah) -->
+      <nav class="sk-nav-desktop">
+        <a href="#beranda">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#panduan">Panduan</a>
+        <a href="#tentang">Tentang Kami</a>
+      </nav>
+
+      <!-- Pencarian & tombol menu (kanan) -->
+      <div class="sk-right">
+        <div class="sk-search">
+          <input type="text" placeholder="Cari..." aria-label="Cari" />
+          <iconify-icon icon="akar-icons:search"></iconify-icon>
+        </div>
+
+        <button type="button" class="sk-burger" id="skBurgerBtn" aria-label="Buka menu">
+          <iconify-icon icon="ri:menu-3-line" id="skBurgerIcon"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE DRAWER ==================== -->
+  <div class="sk-drawer-overlay" id="skDrawerOverlay">
+    <div class="sk-backdrop" id="skBackdrop"></div>
+
+    <aside class="sk-drawer">
+      <div class="sk-drawer-header">
+        <span>Menu Navigasi</span>
+        <button type="button" class="sk-drawer-close" id="skDrawerClose" aria-label="Tutup menu">
+          <iconify-icon icon="akar-icons:cross"></iconify-icon>
+        </button>
+      </div>
+
+      <div class="sk-drawer-body">
+        <a href="#beranda" class="sk-drawer-link">
+          <iconify-icon icon="tabler:home"></iconify-icon>
+          <span>Beranda</span>
+        </a>
+        <a href="#layanan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:grid-dots"></iconify-icon>
+          <span>Layanan</span>
+        </a>
+        <a href="#panduan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:book"></iconify-icon>
+          <span>Panduan</span>
+        </a>
+        <a href="#tentang" class="sk-drawer-link">
+          <iconify-icon icon="tabler:info-circle"></iconify-icon>
+          <span>Tentang Kami</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="beranda" class="sk-hero">
+      <div class="sk-hero-bg"></div>
+
+      <div class="sk-container sk-hero-content">
+        <div class="sk-hero-left">
+          <p class="sk-hero-subtitle">Layanan Informasi Darurat</p>
+          <h1 class="sk-hero-title">SiagaKita<span>.</span></h1>
+          <p class="sk-hero-tagline">&quot;Tahu kemana saat keadaan darurat&quot;</p>
+
+          <div class="sk-hero-box">
+            SiagaKita adalah website layanan informasi darurat yang membantu pengguna
+            menemukan layanan penting dengan cepat, seperti nomor darurat, rumah sakit,
+            pemadam kebakaran, kepolisian, dan fasilitas terdekat. Website ini juga
+            menyediakan panduan pertolongan pertama serta informasi menghadapi situasi
+            seperti banjir dan gempa, sehingga pengguna dapat mengetahui tindakan yang
+            tepat saat keadaan darurat.
+          </div>
+
+          <a href="#layanan" class="sk-hero-cta">
+            <span>Jelajahi Layanan</span>
+            <iconify-icon icon="mdi:arrow-right" style="font-size: 1rem;"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAYANAN ==================== -->
+    <section id="layanan" class="sk-container sk-layanan">
+      <div class="sk-layanan-header">
+        <div>
+          <p class="sk-layanan-label">Akses Cepat</p>
+          <h2 class="sk-layanan-title">Layanan Utama</h2>
+        </div>
+        <p class="sk-layanan-desc">
+          Temukan informasi layanan yang Anda butuhkan dengan cepat dan mudah.
+        </p>
+      </div>
+
+      <div class="sk-layanan-grid">
+
+        <!-- Card 1: Nomor Darurat -->
+        <div class="sk-service-card">
+          <div class="sk-service-icon">
+            <iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon>
+          </div>
+          <div style="text-align: left; margin-top: 0.5rem;">
+            <h3 class="sk-service-title">Nomor Darurat</h3>
+            <p class="sk-service-desc">Hubungi layanan darurat dengan cepat.</p>
+          </div>
+          <div class="sk-service-bottom">
+            <span class="sk-service-number">112</span>
+            <a href="tel:112" class="sk-service-btn" aria-label="Telepon 112">
+              <iconify-icon icon="akar-icons:arrow-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Pemadam Kebakaran -->
+        <div class="sk-service-card">
+          <div class="sk-service-icon">
+            <iconify-icon icon="ic:outline-fire-truck"></iconify-icon>
+          </div>
+          <div style="text-align: left; margin-top: 0.5rem;">
+            <h3 class="sk-service-title">Pemadam Kebakaran</h3>
+            <p class="sk-service-desc">Layanan pemadam kebakaran di sekitarmu.</p>
+          </div>
+          <div class="sk-service-bottom">
+            <span class="sk-service-number">113</span>
+            <a href="tel:113" class="sk-service-btn" aria-label="Telepon pemadam kebakaran 113">
+              <iconify-icon icon="akar-icons:arrow-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Ambulans Gawat Darurat -->
+        <div class="sk-service-card">
+          <div class="sk-service-icon">
+            <iconify-icon icon="boxicons:ambulance"></iconify-icon>
+          </div>
+          <div style="text-align: left; margin-top: 0.5rem;">
+            <h3 class="sk-service-title">Ambulans Gawat Darurat</h3>
+            <p class="sk-service-desc">Pertolongan pertama dan pengantaran pasien gawat darurat.</p>
+          </div>
+          <div class="sk-service-bottom">
+            <span class="sk-service-number">118</span>
+            <a href="tel:118" class="sk-service-btn" aria-label="Telepon ambulans 118">
+              <iconify-icon icon="akar-icons:arrow-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4: Darurat Kepolisian -->
+        <div class="sk-service-card">
+          <div class="sk-service-icon">
+            <iconify-icon icon="pinhead:police-officer-with-stop-arm"></iconify-icon>
+          </div>
+          <div style="text-align: left; margin-top: 0.5rem;">
+            <h3 class="sk-service-title">Darurat Kepolisian</h3>
+            <p class="sk-service-desc">Hubungi kantor polisi terdekat.</p>
+          </div>
+          <div class="sk-service-bottom">
+            <span class="sk-service-number">110</span>
+            <a href="tel:110" class="sk-service-btn" aria-label="Telepon polisi 110">
+              <iconify-icon icon="akar-icons:arrow-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 5: BASARNAS -->
+        <div class="sk-service-card">
+          <div class="sk-service-icon">
+            <iconify-icon icon="fluent-emoji-high-contrast:rescue-workers-helmet"></iconify-icon>
+          </div>
+          <div style="text-align: left; margin-top: 0.5rem;">
+            <h3 class="sk-service-title">BASARNAS</h3>
+            <p class="sk-service-desc">Hubungi layanan darurat BASARNAS dengan cepat.</p>
+          </div>
+          <div class="sk-service-bottom">
+            <span class="sk-service-number">115</span>
+            <a href="tel:115" class="sk-service-btn" aria-label="Telepon BASARNAS 115">
+              <iconify-icon icon="akar-icons:arrow-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 6: Rumah Sakit (lokasi) -->
+        <div class="sk-service-card">
+          <div class="sk-service-icon">
+            <iconify-icon icon="bi:hospital"></iconify-icon>
+          </div>
+          <div style="text-align: left; margin-top: 0.5rem;">
+            <h3 class="sk-service-title">Rumah Sakit</h3>
+            <p class="sk-service-desc">Lihat rumah sakit terdekat dari lokasimu.</p>
+          </div>
+          <div class="sk-service-bottom">
+            <div></div> <!-- Penyeimbang agar tombol tetap di kanan -->
+            <a href="maps.html" class="sk-service-btn" aria-label="Lihat peta rumah sakit">
+              <iconify-icon icon="at-icons:location"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PANDUAN ==================== -->
+    <section id="panduan" class="sk-container sk-panduan">
+      <div class="sk-panduan-header">
+        <p class="sk-panduan-label">Panduan</p>
+        <h2 class="sk-panduan-title">Siap Menghadapi Situasi Darurat</h2>
+        <p class="sk-panduan-subtitle">
+          Pelajari langkah-langkah pertolongan pertama dan cara menghadapi bencana alam.
+        </p>
+      </div>
+
+      <div class="sk-panduan-grid">
+
+        <!-- Guide 1: Pertolongan Pertama -->
+        <div class="sk-guide-card">
+          <div class="sk-guide-image">
+            <img src="images/pertolongan-pertama.webp" alt="Pertolongan Pertama" />
+            <div class="sk-guide-icon">
+              <iconify-icon icon="ph:first-aid-fill"></iconify-icon>
+            </div>
+          </div>
+          <div class="sk-guide-body">
+            <div>
+              <h3 class="sk-guide-title">Pertolongan Pertama</h3>
+              <p class="sk-guide-desc">Langkah-langkah dasar untuk kondisi darurat medis.</p>
+            </div>
+            <a href="pertolongan-pertama.html" class="sk-guide-link">
+              <span>Baca Panduan</span>
+              <iconify-icon icon="akar-icons:arrow-right" style="font-size: 0.875rem;"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Guide 2: Banjir & Gempa -->
+        <div class="sk-guide-card">
+          <div class="sk-guide-image">
+            <img src="images/banjir.webp" alt="Banjir &amp; Gempa" />
+            <div class="sk-guide-icon">
+              <iconify-icon icon="ic:outline-flood"></iconify-icon>
+            </div>
+          </div>
+          <div class="sk-guide-body">
+            <div>
+              <h3 class="sk-guide-title">Banjir &amp; Gempa</h3>
+              <p class="sk-guide-desc">Apa yang harus dilakukan sebelum, saat, dan setelah bencana.</p>
+            </div>
+            <a href="banjir.html" class="sk-guide-link">
+              <span>Baca Panduan</span>
+              <iconify-icon icon="akar-icons:arrow-right" style="font-size: 0.875rem;"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Guide 3: Kebakaran -->
+        <div class="sk-guide-card">
+          <div class="sk-guide-image">
+            <img src="images/kebakaran-pemadam.webp" alt="Kebakaran" />
+            <div class="sk-guide-icon">
+              <iconify-icon icon="fa6-solid:fire-extinguisher"></iconify-icon>
+            </div>
+          </div>
+          <div class="sk-guide-body">
+            <div>
+              <h3 class="sk-guide-title">Kebakaran</h3>
+              <p class="sk-guide-desc">Langkah-langkah dasar untuk kondisi darurat kebakaran.</p>
+            </div>
+            <a href="kebakaran-panduan.html" class="sk-guide-link">
+              <span>Baca Panduan</span>
+              <iconify-icon icon="akar-icons:arrow-right" style="font-size: 0.875rem;"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== BANNER KESELAMATAN ==================== -->
+    <section class="sk-container sk-banner">
+      <div class="sk-banner-inner">
+        <div class="sk-banner-icon">
+          <iconify-icon icon="mage:megaphone-a-fill"></iconify-icon>
+        </div>
+        <div>
+          <h3 class="sk-banner-title">Ingat, Keselamatan adalah Tanggung Jawab Bersama.</h3>
+          <p class="sk-banner-text">&quot;Tahu kemana saat keadaan darurat&quot;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FORM ULASAN ==================== -->
+    <section class="sk-container sk-feedback-section" id="ulasan">
+      <div class="sk-feedback-card">
+        <h2 class="sk-feedback-title">Bagikan Ulasan Anda</h2>
+        <p class="sk-feedback-subtitle">
+          Bantu kami meningkatkan SiagaKita melalui ulasan, kritik, dan saran Anda.
+        </p>
+
+        <form id="skFeedbackForm">
+          <div class="sk-feedback-grid">
+            <div class="sk-feedback-field">
+              <label for="feedbackName">Nama (opsional)</label>
+              <input type="text" id="feedbackName" name="nama" placeholder="Masukkan nama Anda" />
+            </div>
+            <div class="sk-feedback-field">
+              <label for="feedbackEmail">Email (opsional)</label>
+              <input type="email" id="feedbackEmail" name="email" placeholder="nama@email.com" />
+            </div>
+          </div>
+
+          <div class="sk-feedback-field">
+            <label for="feedbackMessage">Ulasan / Feedback <span>*</span></label>
+            <textarea
+              id="feedbackMessage"
+              name="ulasan"
+              placeholder="Ceritakan pengalaman Anda atau tuliskan saran untuk SiagaKita..."
+              required></textarea>
+          </div>
+
+          <div class="sk-feedback-bottom">
+            <p class="sk-feedback-note">
+              Form ini bukan untuk laporan darurat. Jika membutuhkan bantuan segera, hubungi 112.
+            </p>
+            <button type="submit" class="sk-feedback-submit">Kirim Ulasan</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="tentang" class="sk-footer">
+    <div class="sk-footer-inner">
+      <div class="sk-footer-grid">
+
+        <!-- Kolom 1: Brand & deskripsi -->
+        <div class="sk-footer-brand">
+          <div class="sk-footer-logo-wrap">
+            <img src="images/logo.webp" alt="SiagaKita Logo" />
+          </div>
+          <p class="sk-footer-desc">
+            Panduan Keselamatan dan Pertolongan Pertama.<br />
+            Membantu kita lebih tenang, lebih peduli, dan lebih siap saat dibutuhkan.<br />
+            Tahu Kemana saat Keadaan Darurat
+          </p>
+        </div>
+
+        <!-- Kolom 2: Jelajahi -->
+        <div>
+          <h4 class="sk-footer-col-title">Jelajahi</h4>
+          <div class="sk-footer-links">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="panduan.html">Panduan</a>
+            <a href="tentang-kami.html">Tentang Kami</a>
+          </div>
+        </div>
+
+        <!-- Kolom 3: Panduan keselamatan -->
+        <div>
+          <h4 class="sk-footer-col-title">Panduan Keselamatan</h4>
+          <div class="sk-footer-links">
+            <a href="pertolongan-pertama.html">Pertolongan Pertama</a>
+            <a href="luka-bakar.html">Luka Bakar</a>
+            <a href="tersedak.html">Tersedak</a>
+            <a href="luka-perdarahan.html">Luka &amp; Perdarahan</a>
+          </div>
+        </div>
+
+        <!-- Kolom 4: Kontak darurat -->
+        <div>
+          <h4 class="sk-footer-col-title">Kontak Darurat</h4>
+          <div class="sk-footer-contact-box">
+            <div class="sk-footer-contact-icon">
+              <iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon>
+            </div>
+            <div>
+              <div class="sk-footer-contact-number">112</div>
+            </div>
+          </div>
+          <p class="sk-footer-contact-text">
+            Utamakan keselamatan.<br />
+            Ikuti instruksi petugas.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Hak cipta & legal -->
+      <div class="sk-footer-bottom">
+        <p class="sk-footer-copy">© 2026 SiagaKita. Seluruh hak cipta dilindungi.</p>
+        <div class="sk-footer-bottom-links">
+          <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+          <a href="syarat-penggunaan.html">Syarat Penggunaan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="navbar.js"></script>
+
+</body>
+</html>

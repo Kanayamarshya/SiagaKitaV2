@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiagaKita | Rumah Sakit Terdekat</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/footer.css">
+  <link rel="stylesheet" href="styles/maps.css">
+
+  <!-- JS navbar -->
+  <script src="navbar.js" defer></script>
+</head>
+
+<body class="maps-page">
+
+  <!-- Navbar  -->
+  <header class="sk-navbar" id="skNavbar">
+    <div class="sk-navbar-inner">
+
+      <a href="index.html" class="sk-logo">
+        <div class="sk-logo-img-wrap">
+          <img src="images/logo.png" alt="SiagaKita Logo">
+        </div>
+      </a>
+
+      <nav class="sk-nav-desktop">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#panduan">Panduan</a>
+        <a href="index.html#tentang">Tentang Kami</a>
+      </nav>
+
+      <div class="sk-right">
+        <div class="sk-search">
+          <input type="text" placeholder="Cari...">
+          <iconify-icon icon="akar-icons:search"></iconify-icon>
+        </div>
+
+        <button type="button" class="sk-burger" id="skBurgerBtn"
+                aria-label="Toggle Menu" aria-expanded="false">
+          <iconify-icon icon="ri:menu-3-line" id="skBurgerIcon"></iconify-icon>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="sk-drawer-overlay" id="skDrawerOverlay">
+    <div class="sk-backdrop" id="skBackdrop"></div>
+
+    <aside class="sk-drawer">
+      <div class="sk-drawer-header">
+        <span>Menu Navigasi</span>
+        <button type="button" class="sk-drawer-close" id="skDrawerClose">
+          <iconify-icon icon="akar-icons:cross"></iconify-icon>
+        </button>
+      </div>
+
+      <div class="sk-drawer-body">
+        <a href="index.html" class="sk-drawer-link">
+          <iconify-icon icon="tabler:home"></iconify-icon>
+          <span>Beranda</span>
+        </a>
+
+        <a href="index.html#layanan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:grid-dots"></iconify-icon>
+          <span>Layanan</span>
+        </a>
+
+        <a href="index.html#panduan" class="sk-drawer-link">
+          <iconify-icon icon="tabler:book"></iconify-icon>
+          <span>Panduan</span>
+        </a>
+
+        <a href="index.html#tentang" class="sk-drawer-link">
+          <iconify-icon icon="tabler:info-circle"></iconify-icon>
+          <span>Tentang Kami</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main class="mp-main">
+    <div class="mp-container">
+
+      <!-- Header & Pencarian  -->
+      <section class="mp-header">
+
+        <nav class="mp-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a>
+           <iconify-icon icon="mdi:chevron-right"></iconify-icon>
+          <span>Rumah Sakit Terdekat</span>
+        </nav>
+
+        <span class="mp-eyebrow">PETA &amp; LOKASI</span>
+        <h1>Temukan Rumah Sakit Terdekat</h1>
+        <p class="mp-lead">
+          Cari rumah sakit di sekitar Anda, lalu lihat rute atau hubungi langsung.
+        </p>
+
+        <div class="mp-search-row">
+          <div class="mp-search-field">
+            <label for="mpSearchInput">Nama rumah sakit atau lokasi</label>
+
+            <!-- Pencarian dibuka di Google Maps -->
+            <form class="mp-search-box" action="https://www.google.com/maps" method="get"
+                  target="_blank" role="search" autocomplete="off">
+              <iconify-icon icon="mdi:magnify"></iconify-icon>
+              <input type="search" id="mpSearchInput" name="q"
+                     placeholder="Cari nama rumah sakit, kecamatan, atau alamat" required>
+              <button type="submit">Cari</button>
+            </form>
+          </div>
+
+          <div class="mp-locate">
+            <!-- Google Maps akan meminta izin lokasi pengguna -->
+            <a class="mp-locate-btn" id="mpLocate"
+               href="https://www.google.com/maps/search/rumah+sakit+terdekat/"
+               target="_blank" rel="noopener">
+              <iconify-icon icon="mdi:crosshairs-gps"></iconify-icon>
+              Gunakan Lokasi Saya
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!--  Info Lokasi -->
+      <div class="mp-status" id="mpStatus" aria-live="polite">
+        <iconify-icon icon="mdi:crosshairs-gps"></iconify-icon>
+        <p>
+          Lokasi belum diaktifkan. Anda juga dapat mencari lokasi secara manual.
+        </p>
+        <span class="mp-status-note">Peta dan rute dibuka melalui Google Maps.</span>
+      </div>
+
+      <!-- Peta & Daftar  -->
+      <!-- Pilihan rumah sakit memakai radio + label (CSS saja, tanpa JavaScript) -->
+      <section class="mp-picker">
+
+        <input class="mp-radio" type="radio" name="rs" id="rs-all" checked aria-label="Semua rumah sakit di Kota Medan">
+        <input class="mp-radio" type="radio" name="rs" id="rs-1" aria-label="RSUP H. Adam Malik">
+        <input class="mp-radio" type="radio" name="rs" id="rs-2" aria-label="RSUD Dr. Pirngadi Medan">
+        <input class="mp-radio" type="radio" name="rs" id="rs-3" aria-label="Murni Teguh Memorial Hospital">
+        <input class="mp-radio" type="radio" name="rs" id="rs-4" aria-label="RS Royal Prima Medan">
+        <input class="mp-radio" type="radio" name="rs" id="rs-5" aria-label="RS Columbia Asia Medan">
+        <input class="mp-radio" type="radio" name="rs" id="rs-6" aria-label="Siloam Hospitals Medan">
+        <input class="mp-radio" type="radio" name="rs" id="rs-7" aria-label="RS Santa Elisabeth Medan">
+        <input class="mp-radio" type="radio" name="rs" id="rs-8" aria-label="RS Methodist Medan">
+        <input class="mp-radio" type="radio" name="rs" id="rs-9" aria-label="RS Mitra Sejati">
+        <input class="mp-radio" type="radio" name="rs" id="rs-10" aria-label="RS Imelda Pekerja Indonesia">
+        <input class="mp-radio" type="radio" name="rs" id="rs-11" aria-label="RS Bunda Thamrin">
+
+        <div class="mp-layout">
+
+          <!-- Peta -->
+          <div class="mp-map-col">
+            <div class="mp-col-head">
+              <h2>Peta rumah sakit</h2>
+              <span>Pilih rumah sakit untuk melihat lokasinya</span>
+            </div>
+
+            <div class="mp-map-wrap">
+              <label class="mp-map-chip" for="rs-all">
+                <iconify-icon icon="mdi:crosshairs"></iconify-icon>
+                Kota Medan
+              </label>
+
+              <iframe class="mp-map mp-map-all" title="Peta rumah sakit di Kota Medan"
+                      src="https://maps.google.com/maps?q=rumah+sakit+di+Medan&amp;hl=id&amp;z=12&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-1" title="Peta RSUP H. Adam Malik"
+                      src="https://maps.google.com/maps?q=RSUP+H.+Adam+Malik,+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-2" title="Peta RSUD Dr. Pirngadi Medan"
+                      src="https://maps.google.com/maps?q=RSUD+Dr.+Pirngadi+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-3" title="Peta Murni Teguh Memorial Hospital"
+                      src="https://maps.google.com/maps?q=Murni+Teguh+Memorial+Hospital,+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-4" title="Peta RS Royal Prima Medan"
+                      src="https://maps.google.com/maps?q=RS+Royal+Prima+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-5" title="Peta RS Columbia Asia Medan"
+                      src="https://maps.google.com/maps?q=RS+Columbia+Asia+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-6" title="Peta Siloam Hospitals Medan"
+                      src="https://maps.google.com/maps?q=Siloam+Hospitals+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-7" title="Peta RS Santa Elisabeth Medan"
+                      src="https://maps.google.com/maps?q=RS+Santa+Elisabeth+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-8" title="Peta RS Methodist Medan"
+                      src="https://maps.google.com/maps?q=RS+Methodist+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-9" title="Peta RS Mitra Sejati"
+                      src="https://maps.google.com/maps?q=RS+Mitra+Sejati,+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-10" title="Peta RS Imelda Pekerja Indonesia"
+                      src="https://maps.google.com/maps?q=RS+Imelda+Pekerja+Indonesia,+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+              <iframe class="mp-map mp-map-11" title="Peta RS Bunda Thamrin"
+                      src="https://maps.google.com/maps?q=RS+Bunda+Thamrin,+Medan&amp;hl=id&amp;z=15&amp;output=embed"
+                      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <!-- Daftar rumah sakit -->
+          <div class="mp-list-col">
+            <div class="mp-col-head">
+              <h2>11 rumah sakit</h2>
+              <span>Kota Medan</span>
+            </div>
+
+            <div class="mp-list">
+
+              <!-- 01 -->
+              <article class="mp-card mp-card-1">
+                <label class="mp-card-head" for="rs-1">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RSUP H. Adam Malik</strong>
+                    <span class="mp-card-dist"><span>01</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Bunga Lau No. 17, Kemenangan Tani, Medan Tuntungan, Kota Medan, Sumatera Utara 20136</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Telepon resmi: (061) 8360-143</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap &amp; situs resmi rumah sakit</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RSUP+H.+Adam+Malik,+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <a class="mp-btn mp-btn-outline" href="tel:+62618360143">
+                    <iconify-icon icon="mdi:phone"></iconify-icon> Hubungi
+                  </a>
+                </div>
+              </article>
+
+              <!-- 02 -->
+              <article class="mp-card mp-card-2">
+                <label class="mp-card-head" for="rs-2">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RSUD Dr. Pirngadi Medan</strong>
+                    <span class="mp-card-dist"><span>02</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Prof. H. M. Yamin S.H. No. 47, Perintis, Medan Timur, Kota Medan, Sumatera Utara 20234</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RSUD+Dr.+Pirngadi+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 03 -->
+              <article class="mp-card mp-card-3">
+                <label class="mp-card-head" for="rs-3">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">Murni Teguh Memorial Hospital</strong>
+                    <span class="mp-card-dist"><span>03</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Jawa No. 2, Gg. Buntu, Medan Timur, Kota Medan, Sumatera Utara 20231</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Telepon resmi: (061) 8050-1888</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap &amp; situs resmi rumah sakit</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=Murni+Teguh+Memorial+Hospital,+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <a class="mp-btn mp-btn-outline" href="tel:+626180501888">
+                    <iconify-icon icon="mdi:phone"></iconify-icon> Hubungi
+                  </a>
+                </div>
+              </article>
+
+              <!-- 04 -->
+              <article class="mp-card mp-card-4">
+                <label class="mp-card-head" for="rs-4">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RS Royal Prima Medan</strong>
+                    <span class="mp-card-dist"><span>04</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Ayahanda No. 68A, Sei Putih Tengah, Medan Petisah, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RS+Royal+Prima+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 05 -->
+              <article class="mp-card mp-card-5">
+                <label class="mp-card-head" for="rs-5">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RS Columbia Asia Medan</strong>
+                    <span class="mp-card-dist"><span>05</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Listrik No. 2A, Petisah Tengah, Medan Petisah, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RS+Columbia+Asia+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 06 -->
+              <article class="mp-card mp-card-6">
+                <label class="mp-card-head" for="rs-6">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">Siloam Hospitals Medan</strong>
+                    <span class="mp-card-dist"><span>06</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Imam Bonjol No. 6, Medan Polonia, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=Siloam+Hospitals+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 07 -->
+              <article class="mp-card mp-card-7">
+                <label class="mp-card-head" for="rs-7">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RS Santa Elisabeth Medan</strong>
+                    <span class="mp-card-dist"><span>07</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Haji Misbah No. 7, Medan Maimun, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RS+Santa+Elisabeth+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 08 -->
+              <article class="mp-card mp-card-8">
+                <label class="mp-card-head" for="rs-8">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RS Methodist Medan</strong>
+                    <span class="mp-card-dist"><span>08</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Hang Tuah No. 8, Medan Petisah, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RS+Methodist+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 09 -->
+              <article class="mp-card mp-card-9">
+                <label class="mp-card-head" for="rs-9">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RS Mitra Sejati</strong>
+                    <span class="mp-card-dist"><span>09</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Jend. A. H. Nasution No. 7, Pangkalan Masyhur, Medan Johor, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RS+Mitra+Sejati,+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 10 -->
+              <article class="mp-card mp-card-10">
+                <label class="mp-card-head" for="rs-10">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RS Imelda Pekerja Indonesia</strong>
+                    <span class="mp-card-dist"><span>10</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Bilal No. 24, Pulo Brayan Darat I, Medan Timur, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RS+Imelda+Pekerja+Indonesia,+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+              <!-- 11 -->
+              <article class="mp-card mp-card-11">
+                <label class="mp-card-head" for="rs-11">
+                  <span class="mp-card-logo">H</span>
+                  <span class="mp-card-title">
+                    <strong class="mp-card-name">RS Bunda Thamrin</strong>
+                    <span class="mp-card-dist"><span>11</span>Buka rute untuk melihat jarak dari lokasi Anda</span>
+                  </span>
+                  <span class="mp-chosen"><iconify-icon icon="mdi:check"></iconify-icon> Dipilih</span>
+                </label>
+                <p class="mp-card-addr">Jl. Sei Batang Hari No. 28, Babura, Medan Baru, Kota Medan, Sumatera Utara</p>
+                <p class="mp-card-meta">Jam operasional belum terverifikasi</p>
+                <p class="mp-card-phone">Nomor telepon resmi belum terverifikasi</p>
+                <p class="mp-card-source">Sumber lokasi: OpenStreetMap</p>
+                <div class="mp-card-actions">
+                  <a class="mp-btn mp-btn-primary" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/dir/?api=1&amp;destination=RS+Bunda+Thamrin,+Medan">
+                    <iconify-icon icon="mdi:arrow-right"></iconify-icon> Lihat Rute
+                  </a>
+                  <span class="mp-btn mp-btn-disabled" aria-disabled="true">
+                    <iconify-icon icon="mdi:phone-off"></iconify-icon> Belum tersedia
+                  </span>
+                </div>
+              </article>
+
+            </div>
+
+            <p class="mp-list-note">
+              Jarak dihitung Google Maps dari lokasi Anda. Hubungi rumah sakit
+              untuk memastikan layanan dan ketersediaan.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============ Banner Darurat ============ -->
+      <div class="mp-emergency">
+        <iconify-icon icon="mdi:plus-thick"></iconify-icon>
+
+        <div class="mp-emergency-text">
+          <strong>Butuh pertolongan segera?</strong>
+          <p>Hubungi 119 untuk darurat medis. Ikuti arahan petugas.</p>
+        </div>
+
+        <a href="tel:119" class="mp-emergency-btn">
+          <iconify-icon icon="mdi:phone"></iconify-icon>
+          Hubungi 119
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="sk-footer">
+    <div class="sk-footer-inner">
+
+      <div class="sk-footer-grid">
+
+        <!-- Brand -->
+        <div class="sk-footer-brand">
+          <div class="sk-footer-logo-wrap">
+            <img src="images/logo.png" alt="Logo SiagaKita">
+          </div>
+
+          <p class="sk-footer-desc">
+            Panduan Keselamatan dan Pertolongan Pertama.
+            <br>
+            Membantu kita lebih tenang, lebih peduli,
+            dan lebih siap saat dibutuhkan.
+            <br>
+            Tahu Kemana saat Keadaan Darurat
+          </p>
+        </div>
+
+        <!-- Jelajahi -->
+        <div>
+          <h4 class="sk-footer-col-title">Jelajahi</h4>
+          <div class="sk-footer-links">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="panduan.html">Panduan</a>
+            <a href="tentang-kami.html">Tentang Kami</a>
+          </div>
+        </div>
+
+        <!-- Panduan Keselamatan -->
+        <div>
+          <h4 class="sk-footer-col-title">Panduan keselamatan</h4>
+          <div class="sk-footer-links">
+            <a href="pertolongan-pertama.html">Pertolongan Pertama</a>
+            <a href="luka-bakar.html">Luka Bakar</a>
+            <a href="tersedak.html">Tersedak</a>
+            <a href="luka-perdarahan.html">Luka &amp; Perdarahan</a>
+          </div>
+        </div>
+
+        <!-- Kontak Darurat -->
+        <div>
+          <h4 class="sk-footer-col-title">Kontak Darurat</h4>
+
+          <div class="sk-footer-contact-box">
+            <div class="sk-footer-contact-icon">
+              <iconify-icon icon="f7:phone-fill-badge-plus"></iconify-icon>
+            </div>
+            <div class="sk-footer-contact-number">112</div>
+          </div>
+
+          <p class="sk-footer-contact-text">
+            Utamakan keselamatan.
+            <br>
+            Ikuti instruksi petugas.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="sk-footer-bottom">
+        <p class="sk-footer-copy">
+          © 2026 SiagaKita. Seluruh hak cipta dilindungi.
+        </p>
+
+        <div class="sk-footer-bottom-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat Penggunaan</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Lokasi dibuka langsung melalui Google Maps; tidak memerlukan localhost -->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
